@@ -1,0 +1,85 @@
+﻿<Window x:Class="WpfClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfClient"
+        mc:Ignorable="d"
+        Title="WPF Client" Height="550" Width="525"
+        Closing="Window_Closing">
+
+    <Window.Resources>
+        <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="Thông tin kết nối" Grid.Row="0" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Địa chỉ IP:" VerticalAlignment="Center" />
+                <TextBox x:Name="txtIpAddress" Width="120" Text="127.0.0.1" VerticalContentAlignment="Center" Margin="5,0" />
+                <Label Content="Cổng:" VerticalAlignment="Center" />
+                <TextBox x:Name="txtPort" Width="60" Text="9999" VerticalContentAlignment="Center" Margin="5,0" />
+                <Button x:Name="btnConnect" Content="Kết nối" Padding="15,5" Margin="10,0,0,0" Click="btnConnect_Click" />
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="Gửi tin nhắn văn bản" Grid.Row="1" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="txtMessage" Grid.Column="0" VerticalContentAlignment="Center" />
+                <Button x:Name="btnSendMessage" Content="Gửi Tin" Grid.Column="1" Padding="15,5" Margin="10,0,0,0" Click="btnSendMessage_Click" />
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Gửi File" Grid.Row="2" Padding="10" Margin="0,10,0,0">
+            <Button x:Name="btnSendFile" Content="Chọn và Gửi File..." Padding="10,5" Click="btnSendFile_Click" HorizontalAlignment="Left" />
+        </GroupBox>
+
+        <ListBox x:Name="ChatListBox"
+                 Grid.Row="3"
+                 Margin="0,10,0,0"
+                 BorderBrush="Gray"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5" MinWidth="450">
+                        <Grid>
+                            <TextBlock Text="{Binding Content}" 
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding IsMessage, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+                            <StackPanel Orientation="Vertical"
+                                    Visibility="{Binding IsImage, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="{Binding FileName}" FontWeight="Bold"/>
+                                <Image Source="{Binding Content}" MaxHeight="150" Margin="0,5,0,0" HorizontalAlignment="Left" Stretch="Uniform"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal"
+                                    Visibility="{Binding IsFile, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="📄" FontSize="28" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock Text="{Binding FileName}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StatusBar Grid.Row="4">
+            <StatusBarItem>
+                <TextBlock x:Name="lblStatus" Text="Sẵn sàng để kết nối..." />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
